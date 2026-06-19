@@ -1,0 +1,22 @@
+.dashboard-navbar {
+  height: 56px;
+  background-color: #1c1c1c;
+  color: #ddd;
+}
+
+.navbar-title {
+  font-size: 1.1rem;
+}
+
+.signout-link {
+  color: #ddd;
+  text-decoration: none;
+
+  &:hover {
+    color: #fff;
+  }
+}
+
+.card-header {
+  background-color: #f5f5f5;
+}

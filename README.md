@@ -1,27 +1,59 @@
-# DashboardApp
+# AEM Enersol Angular Interview Test - Dashboard App
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.13.
+Angular dashboard with two modules (Sign In and Dashboard) consuming the AEM Enersol demo API.
 
-## Development server
+## Tech stack
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Angular 14 + Angular CLI
+- Bootstrap 4 (CSS only)
+- ng2-charts (Chart.js v3) for the donut/bar charts
+- NPM, Git
 
-## Code scaffolding
+## Prerequisites
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+This project requires **Node.js 18.x**. Angular 14's tooling does not officially support newer Node majors (e.g. v20+/v25). If you use [nvm-windows](https://github.com/coreybutler/nvm-windows) or [nvm](https://github.com/nvm-sh/nvm):
+
+```
+nvm install 18.20.4
+nvm use 18.20.4
+```
+
+## Setup
+
+```
+npm install
+```
+
+## Running locally
+
+```
+npx ng serve --open
+```
+
+Navigate to `http://localhost:4200/`. The app redirects to `/login` if you're not authenticated.
+
+## Test credentials
+
+- Username: `user@aemenersol.com`
+- Password: `Test@123`
+
+## API
+
+The app calls the live AEM Enersol demo server directly (no local mocking):
+
+- `POST http://test-demo.aemenersol.com/api/account/login`
+- `GET http://test-demo.aemenersol.com/api/dashboard` (requires `Authorization: Bearer <token>`)
+
+The base URL is configured in `src/environments/environment.ts` / `environment.prod.ts`.
+
+### CORS note
+
+If `ng serve` hits CORS errors calling the remote demo host, add a `proxy.conf.json` mapping `/api` to `http://test-demo.aemenersol.com` and point `environment.ts` at a relative path for local dev only. This is not needed for a production build, since the deployed static app calls the absolute URL directly from the browser (subject to the remote server's own CORS policy).
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+npx ng build --configuration production
+```
 
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Output is written to `dist/dashboard-app`.

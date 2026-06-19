@@ -1,0 +1,52 @@
+<nav class="dashboard-navbar d-flex align-items-center justify-content-between px-4">
+  <span class="navbar-title">Dashboard</span>
+  <a href="javascript:void(0)" class="signout-link" (click)="signOut()">&#10148; Sign Out</a>
+</nav>
+
+<div class="container-fluid py-4">
+  <h2 class="mb-3">Overview</h2>
+
+  <div *ngIf="loading" class="text-muted">Loading dashboard data...</div>
+  <div *ngIf="loadError" class="alert alert-danger">Unable to load dashboard data. Please try again later.</div>
+
+  <div class="row" *ngIf="!loading && !loadError">
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">Card Title</div>
+        <div class="card-body">
+          <canvas baseChart [data]="donutChartData" [options]="donutChartOptions" type="doughnut"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card">
+        <div class="card-header">Card Title</div>
+        <div class="card-body">
+          <canvas baseChart [data]="barChartData" [options]="barChartOptions" type="bar"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mb-3" *ngIf="!loading && !loadError">User List</h2>
+
+  <table class="table table-bordered bg-white" *ngIf="!loading && !loadError">
+    <thead class="thead-light">
+      <tr>
+        <th>#</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>User Name</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ user.firstName }}</td>
+        <td>{{ user.lastName }}</td>
+        <td>{{ user.userName }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
